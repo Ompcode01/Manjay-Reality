@@ -1,0 +1,205 @@
+.listings-page { padding-top: 80px; }
+
+.listings-header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 60px 0 40px;
+  margin-bottom: 48px;
+}
+
+.listings-header h1 {
+  font-family: var(--font-display);
+  font-size: 2.4rem;
+  font-weight: 700;
+  margin: 8px 0;
+}
+
+.listings-header p {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.listings-layout {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 36px;
+  align-items: start;
+  padding-bottom: 80px;
+}
+
+/* Filters Sidebar */
+.filters-sidebar {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  position: sticky;
+  top: 100px;
+}
+
+.filters-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 28px;
+}
+
+.filters-header h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.clear-filters {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.78rem;
+  color: var(--muted);
+  cursor: pointer;
+  background: none;
+  border: none;
+  transition: color 0.2s;
+}
+.clear-filters:hover { color: var(--amber); }
+
+.filter-group { margin-bottom: 24px; }
+
+.filter-group label {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+
+.filter-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+
+.chip {
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  border: 1px solid var(--border);
+  color: var(--light-muted);
+  cursor: pointer;
+  background: none;
+  transition: all 0.2s;
+}
+
+.chip:hover { border-color: var(--gold); color: var(--gold); }
+.chip.active { background: rgba(201,168,76,0.12); border-color: var(--gold); color: var(--gold); }
+
+.filter-group select,
+.filter-group .filter-search {
+  width: 100%;
+  background: var(--off-black);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 14px;
+  color: var(--white);
+  font-size: 0.86rem;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.filter-group select:focus,
+.filter-group .filter-search:focus {
+  border-color: var(--gold);
+}
+
+.filter-group select option { background: var(--dark); }
+
+.price-inputs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.price-inputs input {
+  flex: 1;
+  background: var(--off-black);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 10px;
+  color: var(--white);
+  font-size: 0.82rem;
+  outline: none;
+  min-width: 0;
+}
+
+.price-inputs input:focus { border-color: var(--gold); }
+.price-inputs span { color: var(--muted); }
+
+/* Results area */
+.results-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 28px;
+}
+
+.results-count {
+  font-size: 0.86rem;
+  color: var(--muted);
+}
+
+.mobile-filter-btn {
+  display: none;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  color: var(--white);
+  font-size: 0.84rem;
+  background: none;
+  cursor: pointer;
+  position: relative;
+}
+
+.filter-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--gold);
+}
+
+/* No results */
+.no-results {
+  text-align: center;
+  padding: 100px 20px;
+}
+
+.no-results-icon { font-size: 3rem; margin-bottom: 20px; }
+.no-results h3 {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  margin-bottom: 8px;
+}
+.no-results p { color: var(--muted); margin-bottom: 24px; }
+
+/* Loading skeleton inside listings */
+.listings-results .card-skeleton { height: 400px; border-radius: var(--radius-lg); }
+
+@media (max-width: 1024px) {
+  .listings-layout { grid-template-columns: 1fr; }
+  .filters-sidebar {
+    position: fixed;
+    top: 0;
+    left: -320px;
+    bottom: 0;
+    width: 300px;
+    border-radius: 0;
+    z-index: 900;
+    overflow-y: auto;
+    transition: left 0.3s ease;
+  }
+  .filters-sidebar.open { left: 0; }
+  .mobile-filter-btn { display: flex; }
+}
